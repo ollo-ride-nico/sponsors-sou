@@ -1,0 +1,5 @@
+data/
+node_modules/
+*.xlsx
+*.sqlite*
+.DS_Store

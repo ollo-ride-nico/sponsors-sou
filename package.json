@@ -1,0 +1,9 @@
+{
+  "name": "sponsors-sou",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Répartition des demandes de dons aux sponsors – Sou des écoles",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" }
+}
