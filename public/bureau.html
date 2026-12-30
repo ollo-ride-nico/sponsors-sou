@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bureau – Sponsors du Sou</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+  :root { --bleu: #1f5f8b; --bleu-clair: #e8f1fb; --fond: #f2f4f7; --texte: #1d1d1f; --gris: #5b6470; --bord: #d5dbe3; --rouge: #b71c1c; --vert: #1f8f3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--fond); color: var(--texte); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #7db4e0; outline-offset: 1px; }
+  .cache { display: none !important; }
+  header { background: var(--bleu); color: #fff; padding: 12px 16px; }
+  .large { max-width: 1100px; margin: 0 auto; }
+  header .large { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 20px; margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  header button, header a { background: rgba(255,255,255,.18); color: #fff; border: 0; border-radius: 10px; min-height: 44px; padding: 8px 14px; text-decoration: none; font-size: 16px; }
+  nav { background: #fff; border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 5; }
+  nav .large { display: flex; overflow-x: auto; }
+  nav button { flex: 1 0 auto; border: 0; background: none; min-height: 52px; padding: 0 14px; font-weight: 600; color: var(--gris); border-bottom: 4px solid transparent; }
+  nav button.actif { color: var(--bleu); border-color: var(--bleu); }
+  main { padding: 14px 12px 60px; }
+  .bloc { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .bloc h2 { font-size: 19px; margin: 0 0 6px; }
+  .bloc p { margin: 0 0 12px; }
+  .aide { color: var(--gris); font-size: 15px; }
+  .btn { border: 0; border-radius: 10px; min-height: 48px; padding: 10px 18px; font-weight: 700; background: var(--bleu); color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .btn.s { background: #fff; color: var(--bleu); border: 2px solid var(--bleu); }
+  .btn.d { background: #fff; color: var(--rouge); border: 2px solid #e2a5a5; }
+  .btn.v { background: var(--vert); }
+  .btn:disabled { opacity: .55; }
+  .rang { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .saisie { width: 100%; padding: 10px 12px; border: 2px solid var(--bord); border-radius: 10px; background: #fff; min-height: 48px; }
+  textarea.saisie { min-height: 76px; }
+  label.c { display: block; font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .plein { grid-column: 1 / -1; }
+  .defile { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eef0f3; vertical-align: top; overflow-wrap: anywhere; }
+  th { font-size: 14px; color: var(--gris); }
+  tr.clic { cursor: pointer; }
+  tr.clic:hover { background: var(--bleu-clair); }
+  .lien { border: 0; background: none; padding: 0; font-weight: 700; color: var(--bleu); text-align: left; }
+  .badge { border-radius: 14px; padding: 2px 9px; font-size: 14px; font-weight: 700; white-space: nowrap; border: 2px solid; display: inline-block; }
+  .ademander { background: #eef0f3; color: #3b4450; border-color: #9aa4b1; } .reserve { background: #e3efff; color: #0d3f86; border-color: #1e6fd9; }
+  .demande { background: #fff1dc; color: #7a4600; border-color: #e08600; } .arelancer { background: #f3e5f5; color: #5c1470; border-color: #8e24aa; }
+  .accepte { background: #e3f6e7; color: #12571f; border-color: #1f8f3a; } .refuse { background: #fde8e8; color: #7f1414; border-color: #c62828; }
+  .msg { border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; background: #fde8e8; border: 2px solid #c62828; color: #7f1414; white-space: pre-line; }
+  .msg.ok { background: #e3f6e7; border-color: var(--vert); color: #12571f; }
+  .coches { display: flex; gap: 8px 18px; flex-wrap: wrap; }
+  .coches label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  .coches input { width: 22px; height: 22px; }
+  .voile { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .boite { background: #fff; border-radius: 16px; padding: 20px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  .boite p { white-space: pre-line; margin: 0 0 16px; }
+  #qr img { width: 220px; height: 220px; image-rendering: pixelated; display: block; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  @media (max-width: 700px) { .pc { display: none; } .btn { flex: 1 1 auto; } header h1 { flex: 1 0 100%; } header button, header a { flex: 1; text-align: center; }
+    nav button { flex: 1 1 auto; padding: 0 6px; font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div id="porte" class="large cache" style="max-width:460px;padding:24px 12px">
+  <form class="bloc" id="fPorte">
+    <h2 id="porteTitre">Bureau du Sou</h2>
+    <p class="aide" id="porteAide">Cette page est réservée au bureau. Les bénévoles utilisent le lien qui leur a été envoyé.</p>
+    <div id="porteMsg" class="msg cache" role="alert"></div>
+    <div id="cNom" class="cache"><label class="c" for="pNom">Votre prénom</label><input class="saisie" id="pNom" maxlength="40" autocomplete="given-name"><br><br></div>
+    <label class="c" for="pLogin">Identifiant</label><input class="saisie" id="pLogin" maxlength="40" autocapitalize="off" autocomplete="username"><br><br>
+    <label class="c" for="pPass">Mot de passe <span id="pMin" class="cache">(8 caractères minimum)</span></label><input class="saisie" id="pPass" type="password" autocomplete="current-password"><br><br>
+    <button class="btn" style="width:100%" id="porteOk">Se connecter</button>
+  </form>
+</div>
+
+<div id="appli" class="cache">
+  <header><div class="large"><h1 id="titre"></h1><a id="versAppli" href="/">Voir l’appli</a><button id="sortir">Se déconnecter</button></div></header>
+  <nav><div class="large" id="onglets">
+    <button data-o="sponsors">Sponsors</button><button data-o="partage">Lien<span class="pc">&nbsp;bénévoles</span></button><button data-o="historique">Historique</button><button data-o="reglages">Réglages</button>
+  </div></nav>
+  <main class="large">
+    <div id="msg" class="msg cache" role="alert"></div>
+    <section id="o-sponsors"></section>
+    <section id="o-partage"></section>
+    <section id="o-historique"></section>
+    <section id="o-reglages"></section>
+  </main>
+</div>
+<div id="voile" class="voile cache"><div class="boite" id="boite" role="dialog" aria-modal="true"></div></div>
+
+<script src="/vendor/qrcode.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const PARIS = { timeZone: 'Europe/Paris' };
+const quand = ms => ms ? new Date(ms).toLocaleString('fr-FR', { ...PARIS, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+const jour = ms => ms ? new Date(ms).toLocaleDateString('sv-SE', PARIS) : '';
+const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
+let D = null, onglet = 'sponsors', cherche = '', statut = '', fiche = null, premier = false;
+
+async function api(p, corps, brut) {
+  let r;
+  try { r = await fetch('/api/bureau/' + p, corps === undefined ? {} : { method: 'POST', headers: { 'Content-Type': brut ? 'application/octet-stream' : 'application/json' }, body: brut ? corps : JSON.stringify(corps) }); }
+  catch { throw new Error('Connexion impossible. Vérifiez le réseau, puis réessayez.'); }
+  const j = await r.json().catch(() => ({ message: 'Réponse illisible du serveur (' + r.status + ').' }));
+  if (r.status === 401 && D) { D = null; fiche = null; demarrer(); }
+  if (!r.ok) throw new Error(j.message);
+  return j;
+}
+function dire(t, ok) { const m = $('msg'); m.textContent = t || ''; m.className = 'msg' + (ok ? ' ok' : '') + (t ? '' : ' cache'); if (t) scrollTo(0, 0); }
+/** Lance une action, affiche l'erreur s'il y en a une, empêche le double clic. */
+async function faire(b, fn) {
+  if (b?.disabled) return;
+  if (b) b.disabled = true;
+  try { await fn(); } catch (e) { dire(e.message); } finally { if (b) b.disabled = false; }
+}
+function demander(texte, oui, classe = 'd') {
+  return new Promise(ok => {
+    $('boite').innerHTML = `<p>${esc(texte)}</p><div class="rang"><button class="btn ${classe}" id="bOui">${esc(oui)}</button><button class="btn s" id="bNon">Annuler</button></div>`;
+    $('voile').classList.remove('cache'); $('bNon').focus();
+    const fin = v => { $('voile').classList.add('cache'); document.removeEventListener('keydown', k); ok(v); };
+    const k = e => { if (e.key === 'Escape') fin(false); };
+    document.addEventListener('keydown', k);
+    $('bOui').onclick = () => fin(true); $('bNon').onclick = () => fin(false);
+  });
+}
+
+/* ---------- connexion ---------- */
+async function demarrer() {
+  let e;
+  try { e = await api('etat'); } catch (x) { $('porte').classList.remove('cache'); $('porteMsg').textContent = x.message; $('porteMsg').classList.remove('cache'); return; }
+  premier = e.premier;
+  $('porte').classList.toggle('cache', !!e.me); $('appli').classList.toggle('cache', !e.me);
+  if (e.me) return recharger();
+  for (const i of ['cNom', 'pMin']) $(i).classList.toggle('cache', !premier);
+  $('pPass').autocomplete = premier ? 'new-password' : 'current-password';
+  if (premier) { $('porteTitre').textContent = 'Première ouverture'; $('porteAide').textContent = 'Créez votre accès bureau. Vous pourrez ensuite en créer pour les autres membres du bureau.'; $('porteOk').textContent = 'Créer mon accès'; }
+}
+$('fPorte').onsubmit = async ev => {
+  ev.preventDefault(); $('porteOk').disabled = true; $('porteMsg').classList.add('cache');
+  try { await api(premier ? 'premier' : 'connexion', { nom: $('pNom').value, login: $('pLogin').value, pass: $('pPass').value }); $('pPass').value = ''; await demarrer(); }
+  catch (e) { $('porteMsg').textContent = e.message; $('porteMsg').classList.remove('cache'); }
+  $('porteOk').disabled = false;
+};
+$('sortir').onclick = () => faire($('sortir'), async () => { await api('deconnexion', {}); location.reload(); });
+
+/* ---------- affichage ---------- */
+async function recharger() { D = await api('donnees'); afficher(); }
+const lien = () => location.origin + '/?cle=' + D.cle;
+const badge = s => `<span class="badge ${norm(s).replace(/[^a-z]/g, '')}">${esc(s)}</span>`;
+function aller(o) { onglet = o; fiche = null; dire(''); afficher(); }
+$('onglets').onclick = e => { const b = e.target.closest('[data-o]'); if (b) aller(b.dataset.o); };
+function afficher() {
+  if (!D) return;
+  $('titre').textContent = 'Bureau – ' + D.param.evenement;
+  $('versAppli').href = '/?cle=' + D.cle;
+  for (const b of $('onglets').children) b.classList.toggle('actif', b.dataset.o === onglet);
+  for (const o of ['sponsors', 'partage', 'historique', 'reglages']) $('o-' + o).classList.toggle('cache', o !== onglet);
+  ({ sponsors: fiche ? vueFiche : vueSponsors, partage: vuePartage, historique: vueHistorique, reglages: vueReglages })[onglet]();
+}
+
+function vueSponsors() {
+  const nb = s => D.sponsors.filter(x => x.statut === s).length;
+  $('o-sponsors').innerHTML = `<div class="bloc"><div class="rang">
+    <input class="saisie" style="flex:2 1 220px;width:auto" id="r" type="search" placeholder="Nom, commune ou bénévole" aria-label="Rechercher" value="${esc(cherche)}">
+    <select class="saisie" style="flex:1 1 170px;width:auto" id="st" aria-label="Statut"><option value="">Tous les statuts (${D.sponsors.length})</option>${D.listes.STATUTS.map(s => `<option value="${esc(s)}" ${s === statut ? 'selected' : ''}>${esc(s)} (${nb(s)})</option>`).join('')}</select>
+    <button class="btn v" id="plus">+ Ajouter</button></div></div>
+    <div class="bloc"><table><thead><tr><th>Sponsor</th><th class="pc">Commune</th><th>Statut</th><th class="pc">Bénévole</th><th class="pc">Participation</th></tr></thead><tbody id="tb"></tbody></table><p class="aide cache" id="vide" style="margin:14px 0 0"></p></div>`;
+  $('r').oninput = e => { cherche = e.target.value; lignes(); };
+  $('st').onchange = e => { statut = e.target.value; lignes(); };
+  $('plus').onclick = () => { fiche = { statut: 'À demander', modifie: '' }; dire(''); afficher(); };
+  $('tb').onclick = e => { const t = e.target.closest('[data-id]'); if (t) { fiche = D.sponsors.find(s => s.id === t.dataset.id); dire(''); afficher(); scrollTo(0, 0); } };
+  lignes();
+}
+function don(s) {
+  const t = String(s.types), m = [];
+  if (t.includes('Lot')) m.push((s.lotQte > 1 ? s.lotQte + ' × ' : '') + s.lotDesc);
+  if (t.includes('Encart')) m.push('encart ' + s.montantEncart + ' €');
+  if (t.includes('Don')) m.push('don ' + s.montantDon + ' €');
+  return m.join(' ; ');
+}
+function lignes() {
+  const c = norm(cherche).trim();
+  const l = D.sponsors.filter(s => (!statut || s.statut === statut) && (!c || norm(s.nom + ' ' + s.commune + ' ' + s.benevole).includes(c))).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  $('tb').innerHTML = l.map(s => `<tr class="clic" data-id="${esc(s.id)}"><td><button class="lien">${esc(s.nom)}</button></td><td class="pc">${esc(s.commune)}</td><td>${badge(s.statut)}</td><td class="pc">${esc(s.benevole)}</td><td class="pc">${esc(don(s))}</td></tr>`).join('');
+  $('vide').classList.toggle('cache', !!l.length);
+  $('vide').textContent = D.sponsors.length ? 'Aucun sponsor ne correspond.' : 'La base est vide. Allez dans Réglages → Reprendre un fichier Excel pour charger vos sponsors.';
+}
+
+/* ---------- fiche ---------- */
+const OUINON = ['', 'Oui', 'Non'];
+const CHAMPS = () => [
+  ['Le sponsor', [['nom', 'Nom', 'texte'], ['commune', 'Commune', 'texte'], ['contact', 'Contact', 'texte'], ['tel', 'Téléphone', 'texte'], ['email', 'E-mail', 'texte'], ['commentaire', 'Commentaire', 'long'], ['derniere', 'Dernière participation', 'long']]],
+  ['Le suivi', [['statut', 'Statut', D.listes.STATUTS], ['benevole', 'Bénévole (ex. Marie D.)', 'texte'], ['dateResa', 'Date réservation', 'date'], ['dateDemande', 'Date demande', 'date'], ['dateReponse', 'Date réponse', 'date']]],
+  ['La réponse', [['types', 'Type de don', 'types'], ['lotDesc', 'Lot – description', 'texte'], ['lotQte', 'Lot – quantité', 'texte'], ['lotValeur', 'Lot – valeur estimée (€)', 'texte'], ['lotRecupere', 'Lot récupéré', OUINON], ['montantEncart', 'Encart – montant (€)', 'texte'], ['logoRecu', 'Encart – logo reçu', OUINON], ['montantDon', 'Don – montant (€)', 'texte'], ['paye', 'Payé', OUINON], ['modePaiement', 'Mode de paiement', ['', ...D.listes.MODES]], ['document', 'Document demandé', ['', ...D.listes.DOCUMENTS]], ['commentaireReponse', 'Commentaire réponse', 'long']]]
+];
+const affiche = (k, t) => t === 'date' ? jour(fiche[k]) : typeof fiche[k] === 'number' ? String(fiche[k]).replace('.', ',') : String(fiche[k] ?? '');
+function vueFiche() {
+  const nouveau = !fiche.id;
+  const champ = ([k, nom, t]) => {
+    const v = affiche(k, t);
+    if (t === 'types') return `<div class="plein"><span style="font-weight:700;font-size:15px">${nom}</span><div class="coches">${D.listes.TYPES.map(x => `<label><input type="checkbox" data-type value="${esc(x)}" ${v.includes(x) ? 'checked' : ''}> ${esc(x)}</label>`).join('')}</div></div>`;
+    const e = `<label class="c" for="f-${k}">${nom}</label>`;
+    if (Array.isArray(t)) return `<div>${e}<select class="saisie" id="f-${k}">${t.map(x => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(x || '—')}</option>`).join('')}</select></div>`;
+    if (t === 'long') return `<div class="plein">${e}<textarea class="saisie" id="f-${k}">${esc(v)}</textarea></div>`;
+    return `<div>${e}<input class="saisie" id="f-${k}" ${t === 'date' ? 'type="date"' : ''} value="${esc(v)}"></div>`;
+  };
+  $('o-sponsors').innerHTML = `<div class="rang" style="margin-bottom:12px"><button class="btn s" id="fRetour" style="flex:0 0 auto">‹ Retour</button></div>` +
+    CHAMPS().slice(0, nouveau ? 1 : 3).map(([t, l]) => `<div class="bloc"><h2>${t}</h2>${t === 'Le suivi' ? '<p class="aide">Remettre le statut à « À demander » libère le sponsor et efface son suivi.</p>' : ''}<div class="grille">${l.map(champ).join('')}</div></div>`).join('') +
+    `<div class="rang"><button class="btn v" id="fOk">Enregistrer</button>${nouveau ? '' : '<button class="btn d" id="fSup">Supprimer ce sponsor</button>'}</div>`;
+  $('fRetour').onclick = () => { fiche = null; dire(''); afficher(); };
+  $('fOk').onclick = () => faire($('fOk'), () => enregistrer(false));
+  if (!nouveau) $('fSup').onclick = () => faire($('fSup'), async () => {
+    if (!await demander(`Supprimer « ${fiche.nom} » et tout son suivi ?`, 'Oui, supprimer')) return;
+    const r = await api('supprimer', { id: fiche.id });
+    if (!r.ok) throw new Error(r.message);
+    const n = fiche.nom; fiche = null; await recharger(); dire(`« ${n} » a été supprimé.`, true);
+  });
+}
+async function enregistrer(forcer) {
+  const champs = {};   // seulement ce qui a changé
+  for (const [, l] of CHAMPS()) for (const [k, , t] of l) {
+    let v;
+    if (t === 'types') { if (!document.querySelector('[data-type]')) continue; v = [...document.querySelectorAll('[data-type]:checked')].map(x => x.value).join(', '); }
+    else { const el = $('f-' + k); if (!el) continue; v = el.value; }
+    if (v !== affiche(k, t)) champs[k] = v;
+  }
+  const r = await api('sponsor', { id: fiche.id, modifie: fiche.modifie, champs, forcer });
+  if (r.semblables) {
+    if (await demander('Un sponsor ressemblant existe déjà :\n' + r.semblables.join('\n') + '\n\nEst-ce vraiment un sponsor différent ?', 'Oui, l’ajouter', 'v')) return enregistrer(true);
+    return;
+  }
+  if (!r.ok) throw new Error(r.message);
+  fiche = null; await recharger(); dire(`« ${r.sponsor.nom} » est enregistré.`, true);
+}
+
+/* ---------- lien, historique ---------- */
+function vuePartage() {
+  const q = qrcode(0, 'M'); q.addData(lien()); q.make();
+  $('o-partage').innerHTML = `<div class="bloc"><h2>Le lien à envoyer aux bénévoles</h2>
+    <p class="aide">Toute personne qui a ce lien peut modifier le suivi. Ne le publiez pas sur Facebook ni sur un site public.</p>
+    <textarea class="saisie" id="lien" readonly aria-label="Lien des bénévoles">${esc(lien())}</textarea><br><br>
+    <div class="rang" style="margin-bottom:16px"><button class="btn" id="copier">Copier le lien</button></div><div id="qr"><img alt="QR code du lien des bénévoles" src="${q.createDataURL(6, 12)}"></div></div>
+    <div class="bloc"><h2>Changer la clé secrète</h2><p>À faire si le lien a trop circulé. L’ancien lien cessera de marcher tout de suite.</p><button class="btn d" id="chCle">Changer la clé</button></div>`;
+  $('copier').onclick = async () => { try { await navigator.clipboard.writeText(lien()); $('copier').textContent = 'Copié ✔'; } catch { $('lien').select(); dire('Le lien est sélectionné : copiez-le avec Cmd+C ou Ctrl+C.', true); } };
+  $('chCle').onclick = () => faire($('chCle'), async () => {
+    if (!await demander('L’ancien lien ne marchera plus. Il faudra envoyer le nouveau à tous les bénévoles.', 'Oui, changer la clé')) return;
+    await api('cle', {}); await recharger(); dire('La clé est changée. Envoyez le nouveau lien aux bénévoles.', true);
+  });
+}
+function vueHistorique() {
+  $('o-historique').innerHTML = `<div class="bloc"><h2>Historique</h2>${D.nbHistorique > D.historique.length ? `<p class="aide">Les ${D.historique.length} dernières actions sur ${D.nbHistorique}. L’export Excel les contient toutes.</p>` : ''}
+    <div class="defile"><table><thead><tr><th>Date</th><th>Prénom</th><th>Sponsor</th><th>Action</th></tr></thead><tbody>${D.historique.map(h => `<tr><td>${quand(h.at)}</td><td>${esc(h.prenom)}</td><td>${esc(h.sponsor)}</td><td>${esc(h.action)}${h.detail ? `<div class="aide">${esc(h.detail)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>${D.historique.length ? '' : '<p class="aide">Aucune action pour l’instant.</p>'}</div>`;
+}
+
+/* ---------- réglages ---------- */
+function vueReglages() {
+  const p = D.param;
+  $('o-reglages').innerHTML = `
+  <div class="bloc"><h2>Campagne en cours</h2><div class="grille">
+    <div><label class="c" for="gEv">Nom de l’événement</label><input class="saisie" id="gEv" maxlength="80" value="${esc(p.evenement)}"></div>
+    <div><label class="c" for="gDate">Date limite des demandes</label><input class="saisie" id="gDate" type="date" value="${jour(p.dateLimite)}"></div>
+    <div><label class="c" for="gRel">Relancer après (jours)</label><input class="saisie" id="gRel" type="number" min="1" value="${p.relanceJours}"></div></div>
+    <button class="btn" id="gOk">Enregistrer</button></div>
+  <div class="bloc"><h2>Excel</h2><p>Le fichier contient les sponsors, l’historique, les paramètres et les archives. Gardez-en une copie sur votre ordinateur de temps en temps.</p>
+    <div class="rang"><a class="btn" href="/api/bureau/export">Télécharger en Excel</a><button class="btn s" id="xBtn">Reprendre un fichier Excel</button><input type="file" id="xFic" accept=".xlsx" class="cache" aria-label="Fichier Excel"></div><div id="xBilan"></div></div>
+  <div class="bloc"><h2>Nouvelle campagne</h2><p>Archive l’année, recopie les dons obtenus dans « Dernière participation », puis remet tout le suivi à zéro.</p><div class="grille">
+    <div><label class="c" for="nEv">Nom du nouvel événement</label><input class="saisie" id="nEv" maxlength="80"></div>
+    <div><label class="c" for="nDate">Nouvelle date limite</label><input class="saisie" id="nDate" type="date"></div></div>
+    <button class="btn d" id="nOk">Démarrer la nouvelle campagne</button>
+    ${D.archives.length ? `<table style="margin-top:14px"><tbody>${D.archives.map(a => `<tr><td>${esc(a.nom)}</td><td style="text-align:right"><button class="btn d" data-arch="${a.id}">Supprimer</button></td></tr>`).join('')}</tbody></table>` : ''}</div>
+  <div class="bloc"><h2>Accès du bureau</h2><table><tbody>${D.users.map(u => `<tr><td><b>${esc(u.nom)}</b><div class="aide">${esc(u.login)}</div></td><td style="text-align:right">${u.id === D.me.id ? '<span class="aide">vous</span>' : `<button class="btn d" data-acc="${esc(u.id)}">Supprimer</button>`}</td></tr>`).join('')}</tbody></table><br>
+    <form id="aF"><div class="grille"><div><label class="c" for="aNom">Prénom</label><input class="saisie" id="aNom" maxlength="40" autocomplete="off"></div><div><label class="c" for="aLog">Identifiant</label><input class="saisie" id="aLog" maxlength="40" autocapitalize="off" autocomplete="off"></div><div><label class="c" for="aPw">Mot de passe (8 caractères min.)</label><input class="saisie" id="aPw" type="password" autocomplete="new-password"></div></div><button class="btn" id="aOk">Ajouter un membre du bureau</button></form></div>
+  <div class="bloc"><h2>Mon mot de passe</h2><form id="mF"><input class="cache" autocomplete="username" value="${esc(D.me.login)}" readonly><div class="grille"><div><label class="c" for="mA">Mot de passe actuel</label><input class="saisie" id="mA" type="password" autocomplete="current-password"></div><div><label class="c" for="mN">Nouveau mot de passe</label><input class="saisie" id="mN" type="password" autocomplete="new-password"></div></div><button class="btn" id="mOk">Changer mon mot de passe</button></form></div>
+  <div class="bloc"><h2>Sauvegardes sur le serveur</h2><p>Une copie est faite chaque jour, et avant chaque import ou nouvelle campagne. Elles aident en cas d’erreur, mais pas si le serveur est perdu : pour cela, téléchargez le fichier Excel.</p>
+    ${D.sauvegardes.length ? `<div class="rang"><select class="saisie" style="flex:1 1 240px;width:auto" id="sF" aria-label="Sauvegarde">${D.sauvegardes.map(s => `<option value="${esc(s.f)}">${quand(s.at)} – ${esc(s.f.replace(/^[\d-]+_[\d-]+_|\.sqlite$/g, '').replace('auto', 'automatique').replace('avant-', 'avant ').replace(/-\d+$/, ''))}</option>`).join('')}</select><button class="btn d" id="sOk">Revenir à cette sauvegarde</button></div>` : '<p class="aide">Aucune pour l’instant.</p>'}</div>
+  <div class="bloc"><h2>Données personnelles</h2><p>L’historique garde les prénoms des bénévoles. Videz-le quand il ne sert plus, par exemple en fin d’année scolaire.</p><button class="btn d" id="hVider">Vider l’historique</button></div>`;
+
+  const apres = async t => { await recharger(); dire(t, true); };
+  $('gOk').onclick = () => faire($('gOk'), async () => { await api('parametres', { evenement: $('gEv').value, dateLimite: $('gDate').value, relanceJours: $('gRel').value }); await apres('Les réglages sont enregistrés.'); });
+  $('nOk').onclick = () => faire($('nOk'), async () => {
+    const ev = $('nEv').value.trim(); if (!ev) throw new Error('Indiquez le nom du nouvel événement.');
+    if (!await demander(`Terminer « ${p.evenement} » et démarrer « ${ev} » ?\n\nTout le suivi sera archivé puis remis à zéro.`, 'Oui, démarrer')) return;
+    const r = await api('campagne', { evenement: ev, dateLimite: $('nDate').value }); await apres(r.message);
+  });
+  $('aF').onsubmit = e => { e.preventDefault(); faire($('aOk'), async () => { await api('acces', { nom: $('aNom').value, login: $('aLog').value, pass: $('aPw').value }); await apres('L’accès est créé.'); }); };
+  $('mF').onsubmit = e => { e.preventDefault(); faire($('mOk'), async () => { await api('mot-de-passe', { ancien: $('mA').value, nouveau: $('mN').value }); await apres('Votre mot de passe est changé.'); }); };
+  $('o-reglages').onclick = e => {
+    const a = e.target.closest('[data-arch]'), c = e.target.closest('[data-acc]');
+    if (a) faire(a, async () => { if (await demander('Supprimer définitivement cette archive ?', 'Oui, supprimer')) { await api('supprimer-archive', { id: a.dataset.arch }); await apres('L’archive est supprimée.'); } });
+    if (c) faire(c, async () => { if (await demander('Supprimer cet accès au bureau ?', 'Oui, supprimer')) { await api('supprimer-acces', { id: c.dataset.acc }); await apres('L’accès est supprimé.'); } });
+  };
+  if ($('sOk')) $('sOk').onclick = () => faire($('sOk'), async () => { if (await demander('Revenir à cette sauvegarde ? Ce qui a été fait depuis disparaîtra. L’état actuel est sauvegardé avant.', 'Oui, revenir')) { await api('restaurer', { f: $('sF').value }); await apres('La sauvegarde est remise en place.'); } });
+  $('hVider').onclick = () => faire($('hVider'), async () => { if (await demander('Effacer toutes les lignes de l’historique ? Les sponsors et leur suivi ne changent pas.', 'Oui, vider')) { await api('vider-historique', {}); await apres('L’historique est vidé.'); } });
+
+  $('xBtn').onclick = () => $('xFic').click();
+  $('xFic').onchange = () => faire($('xBtn'), async () => {
+    const f = $('xFic').files[0]; $('xFic').value = ''; if (!f) return;
+    const buf = await f.arrayBuffer(), r = await api('import', buf, true);
+    $('xBilan').innerHTML = `<div style="border-top:1px solid var(--bord);margin-top:16px;padding-top:14px"><h2>Contenu du fichier</h2><ul>
+      <li><b>${pl(r.sponsors, 'sponsor')}</b> : ${Object.entries(r.parStatut).map(([k, v]) => v + ' ' + esc(k)).join(', ')}</li><li>${pl(r.historique, 'ligne')} d’historique, ${pl(r.archives, 'archive')}</li><li>Événement : ${esc(r.param.evenement || 'absent')}${r.param.dateLimite ? ', date limite ' + new Date(r.param.dateLimite).toLocaleDateString('fr-FR', PARIS) : ''}</li></ul>
+      ${r.signalements.length ? `<p><b>À vérifier (${r.signalements.length})</b></p><ul>${r.signalements.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Rien de douteux dans ce fichier.</p>'}
+      <button class="btn v" id="xOk">${r.enBase ? 'Remplacer la base actuelle' : 'Charger ces données'}</button></div>`;
+    $('xOk').onclick = () => faire($('xOk'), async () => {
+      if (r.enBase && !await demander(`Remplacer les ${r.enBase} sponsors actuels par les ${r.sponsors} du fichier ? L’état actuel est sauvegardé avant.`, 'Oui, remplacer')) return;
+      await api('import?valider=1', buf, true); onglet = 'sponsors'; await apres(`${r.sponsors} sponsors sont chargés.`);
+    });
+  });
+}
+demarrer();
+</script>
+</body>
+</html>
